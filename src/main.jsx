@@ -10,6 +10,10 @@ import HomePage from './pages/HomePage.jsx';
 import About from './pages/About.jsx'; // Placeholder for About page
 import Contact from './pages/Contact.jsx'; // Placeholder for Contact page
 import AuthForm from './pages/AuthForm.jsx'; // Import your AuthForm component
+import './holiday/holiday.css'; // keep last
+import { HOLIDAY_THEME } from './holiday/theme.js';
+
+document.documentElement.classList.toggle('holiday', HOLIDAY_THEME);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

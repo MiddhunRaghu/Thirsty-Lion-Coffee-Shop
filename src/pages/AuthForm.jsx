@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import styles from "../cssPages/AuthForm.module.css";
+import PeekSanta from "../holiday/PeekSanta";
+import { HOLIDAY_THEME } from "../holiday/theme";
 
 const AuthForm = () => {
   const { mode } = useParams();
@@ -26,7 +28,7 @@ const AuthForm = () => {
 
   return (
     <div className={styles.container}>
-      
+      {HOLIDAY_THEME && <PeekSanta />}
       <h2 className={styles.title}>{isLogin ? "Login" : "Sign Up"}</h2>
       <form className={styles.form} onSubmit={handleSubmit}>
         {!isLogin && (

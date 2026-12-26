@@ -3,12 +3,13 @@ import styles from '../cssPages/HomePage.module.css'; // Update path if needed
 import cappuccinoImg from '../assets/hot-beverages.png';
 import latteImg from '../assets/lattee.png';
 import espressoImg from '../assets/coffee-hero-section.png';
+import { themed } from '../holiday/theme';
 
 const HomePage = () => {
       const featuredItems = [
-    { name: "Cappuccino", image: cappuccinoImg },
-    { name: "Latte", image: latteImg },
-    { name: "Espresso", image: espressoImg },
+    { name: themed("Cappuccino", "Peppermint Mocha"), image: cappuccinoImg },
+    { name: themed("Latte", "Gingerbread Latte"), image: latteImg },
+    { name: themed("Espresso", "Cinnamon Espresso"), image: espressoImg },
   ];
   return (
   
@@ -24,21 +25,21 @@ const HomePage = () => {
           playsInline
         ></video>
         <div className={styles.heroContent}>
-          <h1>Welcome to Thirsty Lion Family</h1>
-          <p>Crafted coffee. Cozy vibes. Community first.</p>
+          <h1>{themed('Welcome to Thirsty Lion Family', 'Merry Christmas from the Thirsty Lion Family')}</h1>
+          <p>{themed('Crafted coffee. Cozy vibes. Community first.', 'Crafted coffee. Cozy nights. Christmas cheer.')}</p>
           <button className={styles.ctaButton}>Explore Menu</button>
         </div>
       </section>
 
       {/* Featured Coffees */}
       <section className={styles.featured}>
-        <h2>Customer Favorites</h2>
+        <h2>{themed('Customer Favorites', 'Holiday Favorites')}</h2>
         <div className={styles.coffeeGrid}>
           {featuredItems.map((item, index) => (
             <div className={styles.coffeeCard} key={index}>
               <img src={item.image} alt={item.name} />
               <h3>{item.name}</h3>
-              <p>Aromatic & rich. Perfect any time of day.</p>
+              <p>{themed('Aromatic & rich. Perfect any time of day.', 'Warm, festive & rich. Perfect for a winter day.')}</p>
             </div>
           ))}
         </div>

@@ -1,0 +1,654 @@
+/*
+  All holiday styles live in this file.
+  Every rule starts with .holiday, a class main.jsx puts on <html> only when
+  HOLIDAY_THEME is true in theme.js. When it is false, nothing here applies.
+*/
+
+.holiday {
+  --primary-color: #b91c1c;      /* Christmas red */
+  --primary-dark: #8f1515;
+  --secondary-color: #065f46;    /* Christmas green */
+  --secondary-dark: #044534;
+  --evergreen: #06301f;          /* dark hero and footer background */
+  --snow-bg: #f4f4f8;
+  --surface: #ffffff;
+  --border: #dcdfe4;
+  --text-dark: #1e1e1e;
+  --text-muted: #55555c;
+  --text-on-dark: #f8f6f1;
+  --font-heading: 'Merriweather', Georgia, serif;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+.holiday body {
+  margin: 0;
+  background-color: var(--snow-bg);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+}
+
+.holiday h1,
+.holiday h2,
+.holiday h3 {
+  font-family: var(--font-heading);
+}
+
+/* ---------- Snow ---------- */
+.holiday .snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks pass through to the page */
+  z-index: 50;
+}
+
+.holiday .flake {
+  position: absolute;
+  top: 0;
+  opacity: var(--opacity);
+  animation: snow-fall var(--fall) linear var(--delay) infinite;
+}
+
+.holiday .flake-shape {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  animation: snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+/* Soft, fuzzy flakes: one icy tint fading to nothing, so no visible ring */
+.holiday .powder .flake-shape {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(222, 235, 247) 10%, rgba(222, 235, 247, 0.6) 40%, rgba(222, 235, 247, 0) 70%);
+}
+
+/* Six-armed crystals, white with a thin icy edge so they show on light areas */
+.holiday .crystal .flake-shape {
+  background: center / contain no-repeat;
+  animation:
+    snow-sway var(--sway) ease-in-out var(--delay) infinite alternate,
+    snow-spin var(--spin) linear infinite;
+}
+
+.holiday .crystal-1 .flake-shape {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3Cpath id='a' d='M0 0V-44M0 -14L-8 -22M0 -14L8 -22M0 -26L-11 -37M0 -26L11 -37'/%3E%3Cg id='f' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cuse href='%23a' transform='rotate(0)'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' stroke='%236f9cc4' stroke-opacity='.6' stroke-width='9'/%3E%3Cuse href='%23f' stroke='%23fff' stroke-width='4.5'/%3E%3C/svg%3E");
+}
+
+.holiday .crystal-2 .flake-shape {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3Cpath id='a' d='M0 0V-45M0 -20L-13 -28M0 -20L13 -28M0 -32L-8 -38M0 -32L8 -38M0 -16L13.9 -8'/%3E%3Cg id='f' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cuse href='%23a' transform='rotate(0)'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' stroke='%236f9cc4' stroke-opacity='.6' stroke-width='9'/%3E%3Cuse href='%23f' stroke='%23fff' stroke-width='4.5'/%3E%3C/svg%3E");
+}
+
+.holiday .crystal-3 .flake-shape {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cdefs%3E%3Cpath id='a' d='M0 0V-40M0 -12L-6 -18M0 -12L6 -18M0 -21L-9 -30M0 -21L9 -30M0 -31L-6 -37M0 -31L6 -37M-3.5 -42L0 -46L3.5 -42L0 -38Z'/%3E%3Cg id='f' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cuse href='%23a' transform='rotate(0)'/%3E%3Cuse href='%23a' transform='rotate(60)'/%3E%3Cuse href='%23a' transform='rotate(120)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(240)'/%3E%3Cuse href='%23a' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23f' stroke='%236f9cc4' stroke-opacity='.6' stroke-width='9'/%3E%3Cuse href='%23f' stroke='%23fff' stroke-width='4.5'/%3E%3C/svg%3E");
+}
+
+@keyframes snow-fall {
+  from { transform: translateY(-5vh); }
+  to { transform: translateY(105vh); }
+}
+
+@keyframes snow-sway {
+  from { translate: calc(var(--drift) * -1) 0; }
+  to { translate: var(--drift) 0; }
+}
+
+@keyframes snow-spin {
+  to { rotate: var(--turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday .snowfall { display: none; }
+}
+
+/* ---------- Santa on a rope (movement is in SantaRope.jsx) ---------- */
+.holiday .santa-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none; /* only Santa himself can be clicked */
+  visibility: hidden; /* until the 3D model is ready */
+  z-index: 45;
+}
+
+.holiday .santa-layer.is-ready {
+  visibility: visible;
+}
+
+.holiday .santa-rope-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.holiday .santa-rope-edge {
+  stroke: #6b4720;
+  stroke-width: calc(var(--rope) * 1px);
+}
+
+.holiday .santa-rope-core {
+  stroke: #b98a4e;
+  stroke-width: calc(var(--rope) * 0.78px);
+}
+
+.holiday .santa-rope-light {
+  stroke: #e2bd84;
+  stroke-width: calc(var(--rope) * 0.34px);
+}
+
+.holiday .santa-rope-twist {
+  fill: none;
+  stroke: rgba(84, 52, 20, 0.75);
+  stroke-width: calc(var(--rope) * 0.17px);
+  stroke-linecap: round;
+}
+
+.holiday .santa-rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.holiday .santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.holiday .santa canvas {
+  position: absolute;
+  max-width: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.28));
+}
+
+.holiday .santa-grab-area {
+  position: absolute;
+  left: -110px;
+  top: -14px;
+  width: 150px;
+  height: 270px;
+  border-radius: 45%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none; /* dragging Santa must not scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.holiday .is-dragging .santa-grab-area {
+  cursor: grabbing;
+}
+
+/* ---------- Nav bar ---------- */
+.holiday .nav-bar {
+  background-color: var(--surface);
+  /* candy-cane stripe */
+  border-bottom: 5px solid;
+  border-image: repeating-linear-gradient(
+      115deg,
+      var(--primary-color) 0 14px,
+      #fff 14px 22px,
+      var(--secondary-color) 22px 36px,
+      #fff 36px 44px
+    ) 5;
+}
+
+.holiday .nav-bar .my_logo,
+.holiday .nav-bar .nav-bar__links a {
+  color: var(--text-dark);
+}
+
+.holiday .active,
+.holiday .nav-bar .nav-bar__links a:hover,
+.holiday .nav-bar .nav-bar__links a.active {
+  color: var(--primary-color);
+}
+
+.holiday .nav-bar .nav-bar__buttons button {
+  background-color: var(--secondary-color);
+  color: #fff;
+  cursor: pointer;
+}
+
+.holiday .nav-bar .nav-bar__buttons button:hover {
+  background-color: var(--secondary-dark);
+}
+
+.holiday .nav-bar .nav-bar__buttons .nav-bar__buttons--signup {
+  background-color: var(--primary-color);
+}
+
+.holiday .nav-bar .nav-bar__buttons .nav-bar__buttons--signup:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ---------- Hero ---------- */
+.holiday .hero-container {
+  background: radial-gradient(circle at 50% 30%, var(--secondary-color), var(--evergreen) 75%);
+}
+
+.holiday .hero-overlay img {
+  opacity: 0.28; /* faint, so the headline stays readable over it */
+  filter: brightness(0) invert(1); /* dark drawing shown in white on green */
+}
+
+.holiday .hero-content {
+  color: var(--text-on-dark);
+}
+
+.holiday .hero-btn {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.holiday .hero-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ---------- Menu ---------- */
+.holiday .menu-section {
+  background-color: var(--snow-bg);
+}
+
+.holiday .menu-section-title,
+.holiday .menu-card-title {
+  color: var(--secondary-color);
+}
+
+.holiday .menu-card {
+  background-color: var(--surface);
+  border-top: 4px solid var(--primary-color);
+}
+
+.holiday .menu-card-description {
+  color: var(--text-muted);
+}
+
+.holiday .menu-card-price {
+  color: var(--primary-color);
+}
+
+.holiday .menu-card-btn {
+  background-color: var(--primary-color);
+}
+
+.holiday .menu-card-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+/* every second card is green */
+.holiday .menu-card:nth-child(even) {
+  border-top-color: var(--secondary-color);
+}
+
+.holiday .menu-card:nth-child(even) .menu-card-btn {
+  background-color: var(--secondary-color);
+}
+
+.holiday .menu-card:nth-child(even) .menu-card-btn:hover {
+  background-color: var(--secondary-dark);
+}
+
+/* ---------- Services ---------- */
+.holiday .services-section {
+  background-color: var(--snow-bg);
+}
+
+.holiday .services-title,
+.holiday .service-title {
+  color: var(--secondary-color);
+}
+
+.holiday .service-card {
+  background-color: var(--surface);
+}
+
+.holiday .service-icon {
+  color: var(--primary-color);
+}
+
+.holiday .service-card:nth-child(even) .service-icon {
+  color: var(--secondary-color);
+}
+
+.holiday .service-description {
+  color: var(--text-muted);
+}
+
+/* ---------- Testimonials ---------- */
+.holiday .testimonial-section,
+.holiday .testimonial-grid-container {
+  background-color: var(--snow-bg);
+}
+
+.holiday .testimonial-section > h2 {
+  margin: 0;
+  padding: 20px;
+  font-size: 2.5rem;
+  color: var(--secondary-color);
+  background-color: transparent !important; /* beats the inline style in Testimony.jsx */
+}
+
+.holiday .testimonial-card,
+.holiday .testimonial-card:hover {
+  background-color: var(--surface);
+}
+
+.holiday .testimonial-card {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.holiday .testimonial-photo {
+  border-color: var(--primary-color);
+}
+
+.holiday .testimonial-text {
+  color: var(--text-muted);
+}
+
+.holiday .testimonial-name {
+  color: var(--secondary-color);
+}
+
+.holiday .testimonial-rating {
+  color: var(--text-dark);
+}
+
+/* ---------- Footer ---------- */
+.holiday .footer-section {
+  background-color: var(--evergreen);
+  color: var(--text-on-dark);
+}
+
+.holiday .footer-about h3,
+.holiday .footer-links h4,
+.holiday .footer-contact h4 {
+  color: #fff;
+}
+
+.holiday .footer-about p,
+.holiday .footer-links a,
+.holiday .footer-contact p {
+  color: var(--text-on-dark);
+}
+
+.holiday .footer-links a:hover {
+  color: #fca5a5;
+}
+
+.holiday .footer-bottom {
+  color: #c3d3cb;
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+/* The sleigh and the snow below the footer (movement is in FooterScene.jsx) */
+.holiday .footer-scene {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  background: linear-gradient(var(--evergreen), #0b4a35);
+  cursor: grab;
+  touch-action: pan-y; /* swiping sideways sweeps, up and down still scrolls */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.holiday .footer-scene.is-sweeping {
+  cursor: grabbing;
+}
+
+.holiday .footer-scene canvas {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.holiday .footer-scene .snowbank-back,
+.holiday .footer-scene .snowbank-front {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* in front of the falling snow, so flakes disappear into it */
+.holiday .footer-scene .snowbank-front {
+  z-index: 51;
+}
+
+.holiday .sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform: translateX(-100vw);
+  will-change: transform;
+}
+
+.holiday .footer-scene-hint {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: #c3d3cb;
+  transition: opacity 0.6s;
+}
+
+.holiday .footer-scene.was-swept .footer-scene-hint {
+  opacity: 0;
+}
+
+@media (max-width: 599px) {
+  .holiday .footer-scene {
+    height: 230px;
+  }
+}
+
+/* ---------- About ---------- */
+.holiday .about-container {
+  background-color: var(--snow-bg);
+}
+
+.holiday .about-container h1,
+.holiday .about-container h2 {
+  color: var(--secondary-color);
+}
+
+.holiday .about-container h1 {
+  margin-bottom: 1rem;
+}
+
+.holiday .about-container h2 {
+  margin-bottom: 0.5rem;
+}
+
+.holiday .team-member {
+  position: relative; /* the hat is placed against this */
+}
+
+.holiday .team-member img {
+  display: block;
+  box-sizing: border-box;
+  margin: 40px auto 0; /* room for the hat above the photo */
+  border: 3px solid var(--secondary-color);
+  background-color: #e3eee9;
+}
+
+.holiday .team-member img:hover {
+  border-color: var(--primary-color);
+}
+
+/*
+  Santa hats. --x and --y are where the middle of the white brim sits on the
+  150px photo and --w is the hat width, all as a percentage of the photo.
+*/
+.holiday .team-member::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + (var(--x) - 50) * 1.5px);
+  top: calc(40px + var(--y) * 1.5px);
+  width: calc(var(--w) * 1.5px);
+  aspect-ratio: 120 / 100;
+  transform: translate(-50%, -88%) rotate(var(--tilt));
+  transform-origin: 50% 88%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M14 86C18 48 36 14 66 10C90 8 106 26 110 50C98 42 92 42 90 46C96 58 103 72 106 86Z' fill='%23c81e1e'/%3E%3Cpath d='M90 46C82 40 74 36 64 36C78 44 88 62 92 86L106 86C103 72 96 58 90 46Z' fill='%238f1515' opacity='.6'/%3E%3Ccircle cx='110' cy='54' r='9.5' fill='%23fff' stroke='%23d9dee6'/%3E%3Crect x='6' y='77' width='108' height='22' rx='11' fill='%23fff' stroke='%23d9dee6'/%3E%3C/svg%3E");
+}
+
+.holiday .team-member:nth-child(1)::before { --x: 51; --y: 3; --w: 38; --tilt: -3deg; }    /* Jane */
+.holiday .team-member:nth-child(2)::before { --x: 43; --y: 15; --w: 44; --tilt: -6deg; }   /* Alex */
+.holiday .team-member:nth-child(3)::before { --x: 50.5; --y: 8; --w: 32; --tilt: 3deg; }   /* Kaira */
+.holiday .team-member:nth-child(4)::before { --x: 51; --y: 12; --w: 38; --tilt: 3deg; }    /* Mekna */
+
+/* ---------- Contact ---------- */
+.holiday .contact-container {
+  background-color: var(--snow-bg);
+}
+
+.holiday .contact-container h1,
+.holiday .contact-info h3 {
+  color: var(--secondary-color);
+}
+
+.holiday .contact-form input,
+.holiday .contact-form textarea {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+.holiday .contact-form button {
+  background-color: var(--primary-color);
+}
+
+.holiday .contact-form button:hover {
+  background-color: var(--primary-dark);
+}
+
+/*
+  HomePage and AuthForm use CSS modules, which turn .hero into a name like
+  _hero_x1y2z_9. [class*='_hero_'] matches that generated name.
+*/
+
+/* ---------- Home page ---------- */
+.holiday [class*='_homeContainer_'] {
+  color: var(--text-dark);
+  background-color: var(--snow-bg);
+}
+
+.holiday [class*='_hero_'] {
+  background: var(--evergreen);
+}
+
+.holiday [class*='_heroVideo_'] {
+  opacity: 0.45;
+}
+
+.holiday [class*='_heroContent_'] {
+  color: var(--text-on-dark);
+}
+
+.holiday [class*='_ctaButton_'] {
+  background-color: var(--primary-color);
+}
+
+.holiday [class*='_ctaButton_']:hover {
+  background-color: var(--primary-dark);
+  color: #fff;
+}
+
+.holiday [class*='_featured_'] {
+  background-color: var(--snow-bg);
+}
+
+.holiday [class*='_featured_'] h2,
+.holiday [class*='_coffeeCard_'] h3 {
+  color: var(--secondary-color);
+}
+
+.holiday [class*='_coffeeCard_'] {
+  background-color: var(--surface);
+}
+
+.holiday [class*='_coffeeCard_'] p {
+  color: var(--text-muted);
+}
+
+.holiday [class*='_ctaBanner_'] {
+  background-color: var(--primary-color);
+}
+
+.holiday [class*='_ctaBanner_'] [class*='_ctaButton_'] {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+
+.holiday [class*='_ctaBanner_'] [class*='_ctaButton_']:hover {
+  background-color: var(--secondary-dark);
+}
+
+/* ---------- Login / Sign up ---------- */
+.holiday [class*='_container_'] {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.holiday [class*='_title_'],
+.holiday [class*='_link_'] {
+  color: var(--secondary-color);
+}
+
+.holiday [class*='_input_'] {
+  border-color: var(--border);
+}
+
+.holiday [class*='_button_'] {
+  background-color: var(--primary-color);
+}
+
+.holiday [class*='_button_']:hover {
+  background-color: var(--primary-dark);
+}
+
+/* "Back to Home" */
+.holiday [class*='_container_'] > [class*='_button_'] {
+  background-color: var(--secondary-color);
+}
+
+.holiday [class*='_container_'] > [class*='_button_']:hover {
+  background-color: var(--secondary-dark);
+}
+
+/* Santa behind the login box (movement is in PeekSanta.jsx) */
+.holiday [class*='_container_']:has(> .peek-santa) {
+  margin-top: 190px; /* room for him above the box */
+}
+
+.holiday .peek-santa {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.holiday .peek-santa.is-ready {
+  opacity: 1;
+}
+
+.holiday .peek-santa canvas {
+  position: absolute;
+  max-width: none;
+}

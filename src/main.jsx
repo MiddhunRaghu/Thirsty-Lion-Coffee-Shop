@@ -1,7 +1,7 @@
 // src/main.jsx or index.jsx
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 
 import './index.css';
 import Layout from './Layout.jsx';
@@ -26,6 +26,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="home" element={<HomePage />} />  {/* /home -> actual HomePage.jsx */}
           <Route path="about" element={<About/>} /> {/* Placeholder for About page */}
           <Route path="contact" element={<Contact/>} /> {/* Placeholder for About page */}
+          <Route path="*" element={<Navigate to="/" replace />} /> {/* unknown address -> site homepage */}
         </Route>
       </Routes>
     </BrowserRouter>

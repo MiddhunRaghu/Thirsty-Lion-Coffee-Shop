@@ -137,3 +137,25 @@
   background-color: #64646A;
   color: #F3F4F5;
 }
+
+
+/* Phones and small tablets: smaller headline */
+@media (max-width: 768px) {
+  .hero {
+    height: 70vh;
+  }
+
+  .heroContent {
+    padding: 1.25rem;
+  }
+
+  .heroContent h1 {
+    font-size: 1.9rem;
+    line-height: 1.25;
+  }
+
+  .heroContent p {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
